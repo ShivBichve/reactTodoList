@@ -16,25 +16,40 @@ function Todo({ todo, index, removeTodo, updateTodo }) {
     <>
       <input
         type="text"
-        className="border px-3 py-1"
+        className="todo-input"
         readOnly={!isTodoEditable}
         value={todoMsg}
         onChange={(e) => setTodoMsg(e.target.value)}
       />
 
-      <button
-        className='bg-yellow-500 px-3 py-1 rounded-lg'
+      {/* <button
+        className="edit-btn"
         onClick={handleEdit}
       >
         {isTodoEditable ? "Save" : "Edit"}
       </button>
 
       <button
-        className='bg-red-500 px-3 py-1 rounded-lg'
+        className="delete-btn"
         onClick={() => removeTodo(index)}
       >
         ❌
-      </button>
+      </button> */}
+      <div className="btn-group">
+        <button
+          className="edit-btn"
+          onClick={handleEdit}
+        >
+          {isTodoEditable ? "Save" : "Edit"}
+        </button>
+
+        <button
+          className="delete-btn"
+          onClick={() => removeTodo(index)}
+        >
+          ❌
+        </button>
+      </div>
     </>
   )
 }

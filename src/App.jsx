@@ -29,48 +29,41 @@ function App() {
 
   return (
     <>
-      <main className='h-100'>
-        <div className='container mx-auto'>
-          
-          <h1 className='text-5xl text-white text-center'>Todo List</h1>
+      <main>
+        <div className="container">
+
+          <h1 className="title">Todo List</h1>
 
           <form onSubmit={handleSubmit}>
-            <div className='flex justify-center gap-4'>
-              
-              <input 
-                type="text" 
-                placeholder='enter new todo'
-                className='bg-gray-400 py-3 outline-none px-4 text-xl my-5'
+            <div className="form">
+
+              <input
+                type="text"
+                placeholder="enter new todo"
+                className="input"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
               />
 
-              <button 
-                type='submit'
-                className='bg-red-700 my-5 px-4 cursor-pointer'
-              >
+              <button type="submit" className="add-btn">
                 Add
               </button>
 
             </div>
           </form>
 
-          <div className='flex justify-center'>
-            <ul>
-              {todos.map((todo, index) => (
-                <li key={index} className='flex justify-between w-100 bg-white px-5 py-4 rounded-lg my-4 gap-3'>
-                  
-                  <Todo
-                    todo={todo}
-                    index={index}
-                    removeTodo={removeTodo}
-                    updateTodo={updateTodo}
-                  />
-
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="todo-list">
+            {todos.map((todo, index) => (
+              <li key={index} className="todo-item">
+                <Todo
+                  todo={todo}
+                  index={index}
+                  removeTodo={removeTodo}
+                  updateTodo={updateTodo}
+                />
+              </li>
+            ))}
+          </ul>
 
         </div>
       </main>
